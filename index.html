@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Savour First Choice Catering — Southwest Florida's Premier Catering</title>
+  <meta name="description" content="Award-winning wedding, corporate, and private event catering in Fort Myers, Naples, Cape Coral, Bonita Springs, Estero, and Marco Island." />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Lato', sans-serif; }
+    ::selection { background: rgba(122,30,46,0.3); color: #fff; }
+    @keyframes bob { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(10px); } }
+    @media (min-width: 900px) { .ndsk { display: inline-block !important; } .hbgr { display: none !important; } }
+    @media (max-width: 899px) { .hbgr { display: flex !important; } }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    const LOGO_SRC = "data:image/jpeg;base64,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FrG7NB9gUcRBoEREAREQBERAEREAREQBEU70lwvG8wmrmZBndBiwp2tMXwmLi7ffffYlzQNth9KAgiK/PiR03/TpYf7O3/FT4kdN/wBOlh/s7f8AFQalBor8+JHTf9Olh/s7f8VPiR03/TpYf7O3/FQFBor8+JHTf9Olh+ob/ip8SOm/6dLD/Z2/4qDUoNFfnxI6b/p0sP8AZ2/4qfEjpv8Ap0sP9nb/AIqDUoNFfnxI6b/p0sP9nb/ip8SOm/6dLD/Z2/4qDUoNFfnxI6b/AKdLD/Z2/wCKnxI6b/p0sP8AZ2/4qEalBor8+JHTf9Olh/s7f8VPiR03/TpYf7O3/FQnUoNFfnxI6b/p0sP9nb/ip8SOm/6dLD/Z2/4qDUoNFfnxI6b/AKdLD/Z2/wCKqu1Rxmy4pkbLZYsrpMmpjA2V1XTR8DWuJILOpBIAB696AiiIiAIiIAiIgCIiAIiIC8dE/SKv+B26Kw3ihF9skfqxMMnDNA3wa47gt/VPuIVpy+lXp5SsdVWzCLn8Od14oYIgT5vDifsXHaINC4dYPSDzHUCkltUTY7HZpOT6WmeXPlb4SSHYkeQAHjuqeREGgREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQH/9k=";
+
+    const ACHIEVEMENTS = [
+      { year: "2024", title: "Couple's Choice Award", source: "WeddingWire", icon: "\u{1F3C6}" },
+      { year: "2023", title: "Couple's Choice Award", source: "WeddingWire", icon: "\u{1F3C6}" },
+      { year: "2021", title: "Best of Weddings", source: "The Knot", icon: "\u{1F48E}" },
+      { year: "2021", title: "Couple's Choice Award", source: "WeddingWire", icon: "\u{1F3C6}" },
+      { year: "2020", title: "Couple's Choice Award", source: "WeddingWire", icon: "\u{1F3C6}" },
+    ];
+
+    const PRESS = [
+      { name: "Good Neighbor Podcast", desc: "Featured guest \u2014 Ep. 713" },
+      { name: "Honeysuckle Brides", desc: "Banyan Tree Elopement" },
+      { name: "Bustld", desc: "Elegance on the Beach" },
+      { name: "Tacari Weddings", desc: "Under the Banyan Tree" },
+      { name: "Destination I Do", desc: "Bohemian FL Elopement" },
+      { name: "Fash.com", desc: "Top-Rated Cape Coral" },
+    ];
+
+    const SERVICES = [
+      { title: "Wedding Catering", desc: "Southwest Florida's premier full-service wedding caterer. Custom menus, professional staffing, and flawless execution \u2014 from intimate gatherings to 300-person receptions. Gluten-free, vegan, nut-free, and lactose-free options available." },
+      { title: "Corporate Catering", desc: "Whether you're feeding a team of 10 at a training session, hosting a pharmaceutical rep lunch, or planning an executive retreat \u2014 restaurant-quality cuisine, on time, on budget, tailored to dietary needs." },
+      { title: "Private & Social Events", desc: "From intimate dinner parties and milestone celebrations to holiday gatherings and family reunions \u2014 extraordinary cuisine and seamless service for your personal events." },
+      { title: "Bar & Beverage Services", desc: "Full bar and liquor services with professional bartenders, plus our signature mobile espresso bar. Custom cocktail menus, wine pairings, and non-alcoholic options." },
+      { title: "Breakfast & Brunch", desc: "From elegant brunch buffets to plated morning affairs, we craft menus that set the tone for an unforgettable day." },
+      { title: "Mobile Espresso Bar", desc: "Specialty lattes, cappuccinos, and custom coffee creations \u2014 the caf\u00E9 experience, brought to your event." },
+    ];
+
+    const MENU_PACKAGES = [
+      { name: "Classy Package", tag: "Elegant", desc: "Refined dishes for sophisticated palates" },
+      { name: "Asian Package", tag: "Fusion", desc: "Bold flavors with Eastern influence" },
+      { name: "Pasta Package", tag: "Italian", desc: "Classic Italian comfort, elevated" },
+      { name: "Casual Menu", tag: "Relaxed", desc: "Laid-back favorites done right" },
+      { name: "Hors D'oeuvres", tag: "Appetizers", desc: "Bite-sized perfection" },
+      { name: "Breakfast & Brunch", tag: "Morning", desc: "Start the celebration at sunrise" },
+      { name: "Salads & Entrees", tag: "\u00C0 la Carte", desc: "Build your perfect custom menu" },
+      { name: "Desserts", tag: "Sweet", desc: "Grand finales worth savoring" },
+    ];
+
+    const FAQS = [
+      { q: "What is the service charge for?", a: "The service charge covers all costs for hosting your event outside the actual time frame, including kitchen preparation, office support (emails and menu consultations), and vehicle expenses \u2014 everything we handle behind the scenes." },
+      { q: "Do you offer food tastings?", a: "Yes! Food tastings are $95 per person with a maximum of 2 persons, credited to your event should you move forward with us. We keep it intimate for quality one-on-one time with the chef." },
+      { q: "Do you have food packages or only \u00E0 la carte?", a: "We offer both! Choose from our curated packages on our website, or work with us for a fully customized menu based on your consultation." },
+      { q: "Do you offer children's and vendor meals?", a: "Yes. Kids meals are $15 each (chicken strips, mac and cheese with fresh fruit). Vendor meals are also $15 each \u2014 chef's choice." },
+      { q: "How do you determine staffing?", a: "We staff based on guest count, setup/cleanup requirements, and style of service to ensure your event runs smoothly." },
+      { q: "Do you move chairs from ceremony to dinner?", a: "We do not typically provide this service. Your rental company, venue, or planner can help. If you rent chairs from us, it must be discussed at booking." },
+      { q: "What dietary accommodations do you offer?", a: "We accommodate gluten-free, vegan, nut-free, and lactose-free needs. Let us know during your consultation so we can customize your menu." },
+    ];
+
+    const AREAS = ["Fort Myers", "Cape Coral", "Naples", "Bonita Springs", "Estero", "Marco Island"];
+
+    function useInView(threshold = 0.1) {
+      const ref = useRef(null);
+      const [v, setV] = useState(false);
+      useEffect(() => {
+        const el = ref.current;
+        if (!el) return;
+        const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setV(true); obs.unobserve(el); } }, { threshold });
+        obs.observe(el);
+        return () => obs.disconnect();
+      }, []);
+      return [ref, v];
+    }
+
+    function FadeIn({ children, delay = 0, style = {} }) {
+      const [ref, v] = useInView();
+      return <div ref={ref} style={{ opacity: v ? 1 : 0, transform: v ? "translateY(0)" : "translateY(30px)", transition: `opacity 0.7s ease ${delay}s, transform 0.7s ease ${delay}s`, ...style }}>{children}</div>;
+    }
+
+    function GoldLine() {
+      return <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 10, margin: "18px auto" }}>
+        <div style={{ width: 36, height: 1, background: "linear-gradient(to right, transparent, #c9a84c)" }} />
+        <div style={{ width: 5, height: 5, borderRadius: "50%", background: "#c9a84c" }} />
+        <div style={{ width: 36, height: 1, background: "linear-gradient(to left, transparent, #c9a84c)" }} />
+      </div>;
+    }
+
+    function FAQItem({ q, a, open, onClick }) {
+      return <div onClick={onClick} style={{ borderBottom: "1px solid rgba(201,168,76,0.18)", cursor: "pointer", padding: "24px 0" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <span style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.05rem", fontWeight: 600, color: "#1a1610" }}>{q}</span>
+          <span style={{ width: 30, height: 30, borderRadius: "50%", border: "1px solid rgba(201,168,76,0.35)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.1rem", color: "#c9a84c", transition: "all 0.3s", transform: open ? "rotate(45deg)" : "none", background: open ? "rgba(201,168,76,0.1)" : "transparent", flexShrink: 0, marginLeft: 14 }}>+</span>
+        </div>
+        <div style={{ maxHeight: open ? 220 : 0, overflow: "hidden", transition: "max-height 0.4s ease" }}>
+          <p style={{ fontSize: "0.9rem", color: "#4a3f33", lineHeight: 1.8, marginTop: 14, paddingRight: 44 }}>{a}</p>
+        </div>
+      </div>;
+    }
+
+    function App() {
+      const [menuOpen, setMenuOpen] = useState(false);
+      const [openFaq, setOpenFaq] = useState(null);
+      const [scrolled, setScrolled] = useState(false);
+
+      useEffect(() => {
+        const h = () => setScrolled(window.scrollY > 60);
+        window.addEventListener("scroll", h);
+        return () => window.removeEventListener("scroll", h);
+      }, []);
+
+      const scrollTo = (id) => { setMenuOpen(false); document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); };
+      const nav = [["home","Home"],["services","Services"],["menus","Menus"],["achievements","Awards"],["areas","Areas"],["faq","FAQ"],["contact","Contact"]];
+
+      return (
+        <div style={{ fontFamily: "'Lato', sans-serif", color: "#1a1610", background: "#faf7f2", minHeight: "100vh", overflowX: "hidden" }}>
+
+          {/* NAV */}
+          <nav style={{
+            position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
+            background: scrolled ? "rgba(250,247,242,0.97)" : "rgba(13,11,9,0.6)",
+            backdropFilter: "blur(16px)", transition: "all 0.5s ease",
+            borderBottom: scrolled ? "1px solid rgba(201,168,76,0.15)" : "1px solid rgba(255,255,255,0.06)",
+            padding: scrolled ? "6px 0" : "10px 0",
+          }}>
+            <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 28px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <img src={LOGO_SRC} alt="Savour First Choice Catering" onClick={() => scrollTo("home")} style={{ height: scrolled ? 52 : 62, width: "auto", cursor: "pointer", transition: "height 0.4s", borderRadius: 4 }} />
+              <div style={{ display: "flex", gap: 22, alignItems: "center" }}>
+                {nav.map(([id, label]) => (
+                  <span key={id} onClick={() => scrollTo(id)} className="ndsk" style={{
+                    cursor: "pointer", fontSize: "0.7rem", fontWeight: 700,
+                    color: scrolled ? "#4a3f33" : "rgba(255,255,255,0.85)",
+                    letterSpacing: "0.12em", textTransform: "uppercase", transition: "color 0.3s", display: "none",
+                  }}
+                  onMouseOver={(e) => e.target.style.color = scrolled ? "#7a1e2e" : "#c9a84c"}
+                  onMouseOut={(e) => e.target.style.color = scrolled ? "#4a3f33" : "rgba(255,255,255,0.85)"}
+                  >{label}</span>
+                ))}
+                <button onClick={() => scrollTo("contact")} style={{ padding: "10px 22px", background: "#7a1e2e", color: "#fff", border: "none", cursor: "pointer", fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", transition: "all 0.3s" }}
+                  onMouseOver={(e) => e.target.style.background = "#9a2a3c"} onMouseOut={(e) => e.target.style.background = "#7a1e2e"}
+                >Get a Quote</button>
+                <div onClick={() => setMenuOpen(!menuOpen)} className="hbgr" style={{ cursor: "pointer", display: "none", flexDirection: "column", gap: 5, padding: 6 }}>
+                  <span style={{ width: 24, height: 2, background: scrolled ? "#1a1610" : "#fff", transition: "all 0.3s", transform: menuOpen ? "rotate(45deg) translateY(7px)" : "none" }} />
+                  <span style={{ width: 24, height: 2, background: scrolled ? "#1a1610" : "#fff", transition: "all 0.3s", opacity: menuOpen ? 0 : 1 }} />
+                  <span style={{ width: 24, height: 2, background: scrolled ? "#1a1610" : "#fff", transition: "all 0.3s", transform: menuOpen ? "rotate(-45deg) translateY(-7px)" : "none" }} />
+                </div>
+              </div>
+            </div>
+            {menuOpen && <div style={{ position: "absolute", top: "100%", left: 0, right: 0, background: "rgba(250,247,242,0.98)", backdropFilter: "blur(20px)", padding: "8px 28px 24px", borderBottom: "1px solid rgba(201,168,76,0.15)" }}>
+              {nav.map(([id, label]) => <div key={id} onClick={() => scrollTo(id)} style={{ padding: "14px 0", fontSize: "0.85rem", fontWeight: 700, color: "#1a1610", borderBottom: "1px solid rgba(201,168,76,0.1)", cursor: "pointer", letterSpacing: "0.1em", textTransform: "uppercase" }}>{label}</div>)}
+            </div>}
+          </nav>
+
+          {/* HERO */}
+          <section id="home" style={{
+            minHeight: "100vh", position: "relative", display: "flex", alignItems: "center", justifyContent: "center",
+            background: "linear-gradient(160deg, rgba(10,8,5,0.82) 0%, rgba(60,15,22,0.5) 50%, rgba(10,8,5,0.88) 100%), url('https://images.unsplash.com/photo-1555244162-803834f70033?w=1600&q=80') center/cover no-repeat",
+          }}>
+            <div style={{ position: "absolute", top: 44, left: 36, width: 50, height: 50, borderTop: "1px solid rgba(201,168,76,0.35)", borderLeft: "1px solid rgba(201,168,76,0.35)" }} />
+            <div style={{ position: "absolute", top: 44, right: 36, width: 50, height: 50, borderTop: "1px solid rgba(201,168,76,0.35)", borderRight: "1px solid rgba(201,168,76,0.35)" }} />
+            <div style={{ position: "absolute", bottom: 44, left: 36, width: 50, height: 50, borderBottom: "1px solid rgba(201,168,76,0.35)", borderLeft: "1px solid rgba(201,168,76,0.35)" }} />
+            <div style={{ position: "absolute", bottom: 44, right: 36, width: 50, height: 50, borderBottom: "1px solid rgba(201,168,76,0.35)", borderRight: "1px solid rgba(201,168,76,0.35)" }} />
+
+            <div style={{ textAlign: "center", maxWidth: 840, padding: "0 24px", position: "relative", zIndex: 2 }}>
+              <div style={{ margin: "0 auto 24px", display: "flex", alignItems: "center", justifyContent: "center", gap: 14 }}>
+                <div style={{ width: 44, height: 1, background: "linear-gradient(to right, transparent, #c9a84c)" }} />
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#c9a84c"><path d="M12 2l2.09 6.26L20 9.27l-4.91 3.82L16.18 20 12 16.77 7.82 20l1.09-6.91L4 9.27l5.91-1.01L12 2z"/></svg>
+                <div style={{ width: 44, height: 1, background: "linear-gradient(to left, transparent, #c9a84c)" }} />
+              </div>
+              <div style={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.4em", textTransform: "uppercase", color: "#c9a84c", marginBottom: 18 }}>Southwest Florida's Premier Catering</div>
+              <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(3rem, 8vw, 6rem)", fontWeight: 400, color: "#fff", lineHeight: 1.0, margin: "0 0 6px" }}>Savour</h1>
+              <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.3rem, 3.5vw, 2.2rem)", fontWeight: 500, fontStyle: "italic", color: "#c9a84c", margin: "0 0 26px", letterSpacing: "0.04em" }}>Every Moment</h2>
+              <p style={{ fontSize: "1.05rem", color: "rgba(255,255,255,0.9)", lineHeight: 1.8, maxWidth: 530, margin: "0 auto 40px", fontWeight: 300 }}>
+                Weddings, corporate events, and private celebrations — crafted with passion, served with excellence across Fort Myers, Naples, Cape Coral, and beyond.
+              </p>
+              <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }}>
+                <button onClick={() => scrollTo("contact")} style={{ padding: "16px 44px", background: "#7a1e2e", color: "#fff", border: "none", cursor: "pointer", fontSize: "0.76rem", fontWeight: 900, letterSpacing: "0.16em", textTransform: "uppercase", transition: "all 0.3s", boxShadow: "0 6px 28px rgba(122,30,46,0.5)" }}
+                  onMouseOver={(e) => { e.target.style.background = "#9a2a3c"; }} onMouseOut={(e) => { e.target.style.background = "#7a1e2e"; }}
+                >Request a Quote</button>
+                <button onClick={() => scrollTo("menus")} style={{ padding: "16px 44px", background: "transparent", color: "#fff", border: "1px solid rgba(255,255,255,0.5)", cursor: "pointer", fontSize: "0.76rem", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", transition: "all 0.3s" }}
+                  onMouseOver={(e) => { e.target.style.borderColor = "#c9a84c"; e.target.style.color = "#c9a84c"; }} onMouseOut={(e) => { e.target.style.borderColor = "rgba(255,255,255,0.5)"; e.target.style.color = "#fff"; }}
+                >View Menus</button>
+              </div>
+            </div>
+            <div style={{ position: "absolute", bottom: 32, left: "50%", transform: "translateX(-50%)", display: "flex", flexDirection: "column", alignItems: "center", gap: 6, animation: "bob 2.5s ease-in-out infinite" }}>
+              <div style={{ width: 1, height: 38, background: "linear-gradient(to bottom, transparent, rgba(201,168,76,0.6))" }} />
+              <span style={{ fontSize: "0.58rem", letterSpacing: "0.22em", color: "rgba(201,168,76,0.6)", textTransform: "uppercase", fontWeight: 700 }}>Scroll</span>
+            </div>
+          </section>
+
+          {/* INTRO */}
+          <section style={{ background: "#faf7f2", padding: "80px 24px" }}>
+            <FadeIn><div style={{ maxWidth: 700, margin: "0 auto", textAlign: "center" }}>
+              <GoldLine />
+              <p style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.1rem, 2.4vw, 1.45rem)", color: "#2a2218", lineHeight: 1.9, fontWeight: 400, fontStyle: "italic", margin: "20px 0" }}>
+                At Savour, we want you to think of us first when hosting a gathering of any size or caliber in Southwest Florida. We offer an abundant menu selection as well as fully customized menus of any type — always crafted to meet the highest expectations.
+              </p>
+              <GoldLine />
+            </div></FadeIn>
+          </section>
+
+          {/* SERVICES */}
+          <section id="services" style={{ background: "#1a1610", padding: "100px 24px" }}>
+            <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+              <FadeIn><div style={{ textAlign: "center", marginBottom: 64 }}>
+                <span style={{ fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.32em", textTransform: "uppercase", color: "#c9a84c" }}>What We Offer</span>
+                <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(2rem, 4.5vw, 3rem)", fontWeight: 500, margin: "14px 0 0", color: "#fff" }}>Full-Service Catering</h2>
+                <GoldLine />
+              </div></FadeIn>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: 18 }}>
+                {SERVICES.map((s, i) => (
+                  <FadeIn key={s.title} delay={i * 0.07}>
+                    <div style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(201,168,76,0.12)", padding: "36px 30px", transition: "all 0.35s", cursor: "pointer", position: "relative" }}
+                      onMouseOver={(e) => { e.currentTarget.style.borderColor = "rgba(201,168,76,0.4)"; e.currentTarget.style.transform = "translateY(-3px)"; e.currentTarget.style.boxShadow = "0 12px 40px rgba(0,0,0,0.3)"; }}
+                      onMouseOut={(e) => { e.currentTarget.style.borderColor = "rgba(201,168,76,0.12)"; e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "none"; }}>
+                      <div style={{ position: "absolute", top: 0, left: 0, width: 3, height: "100%", background: "linear-gradient(to bottom, #c9a84c, #7a1e2e)" }} />
+                      <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.25rem", fontWeight: 600, margin: "0 0 12px", color: "#fff" }}>{s.title}</h3>
+                      <p style={{ fontSize: "0.85rem", color: "rgba(255,255,255,0.65)", lineHeight: 1.75, margin: 0, fontWeight: 300 }}>{s.desc}</p>
+                    </div>
+                  </FadeIn>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* ACHIEVEMENTS */}
+          <section id="achievements" style={{ background: "linear-gradient(135deg, #5c1622, #7a1e2e, #5c1622)", padding: "100px 24px", position: "relative", overflow: "hidden" }}>
+            <div style={{ position: "absolute", inset: 0, opacity: 0.04, background: "repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255,255,255,0.5) 20px, rgba(255,255,255,0.5) 21px)" }} />
+            <div style={{ maxWidth: 1100, margin: "0 auto", position: "relative", zIndex: 1 }}>
+              <FadeIn><div style={{ textAlign: "center", marginBottom: 56 }}>
+                <span style={{ fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.32em", textTransform: "uppercase", color: "#c9a84c" }}>Recognition</span>
+                <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(2rem, 4.5vw, 3rem)", fontWeight: 500, margin: "14px 0 0", color: "#fff" }}>Awards & Achievements</h2>
+                <GoldLine />
+                <p style={{ color: "rgba(255,255,255,0.8)", maxWidth: 500, margin: "16px auto 0", lineHeight: 1.7, fontWeight: 300 }}>5-star rated on WeddingWire and The Knot. Featured across top wedding and lifestyle publications.</p>
+              </div></FadeIn>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 14, marginBottom: 56 }}>
+                {ACHIEVEMENTS.map((a, i) => (
+                  <FadeIn key={i} delay={i * 0.08}>
+                    <div style={{ background: "rgba(255,255,255,0.07)", border: "1px solid rgba(201,168,76,0.18)", padding: "28px 20px", textAlign: "center", transition: "all 0.3s" }}
+                      onMouseOver={(e) => { e.currentTarget.style.background = "rgba(201,168,76,0.12)"; e.currentTarget.style.borderColor = "rgba(201,168,76,0.5)"; }}
+                      onMouseOut={(e) => { e.currentTarget.style.background = "rgba(255,255,255,0.07)"; e.currentTarget.style.borderColor = "rgba(201,168,76,0.18)"; }}>
+                      <div style={{ fontSize: "1.8rem", marginBottom: 10 }}>{a.icon}</div>
+                      <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.6rem", fontWeight: 700, color: "#c9a84c" }}>{a.year}</div>
+                      <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "0.95rem", fontWeight: 600, color: "#fff", margin: "6px 0 4px" }}>{a.title}</div>
+                      <div style={{ fontSize: "0.72rem", color: "rgba(255,255,255,0.6)", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" }}>{a.source}</div>
+                    </div>
+                  </FadeIn>
+                ))}
+              </div>
+              <FadeIn><div style={{ textAlign: "center", marginBottom: 28 }}>
+                <span style={{ fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.32em", textTransform: "uppercase", color: "#c9a84c" }}>As Featured In</span>
+              </div></FadeIn>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 12 }}>
+                {PRESS.map((p, i) => (
+                  <FadeIn key={p.name} delay={i * 0.06}>
+                    <div style={{ padding: "20px 16px", textAlign: "center", borderTop: "2px solid rgba(201,168,76,0.25)" }}>
+                      <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "0.95rem", fontWeight: 600, color: "#fff", marginBottom: 6 }}>{p.name}</div>
+                      <div style={{ fontSize: "0.72rem", color: "rgba(255,255,255,0.5)", lineHeight: 1.5, fontWeight: 300 }}>{p.desc}</div>
+                    </div>
+                  </FadeIn>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* PARALLAX */}
+          <section style={{
+            height: 400, position: "relative",
+            background: "linear-gradient(to right, rgba(10,8,5,0.88), rgba(60,15,22,0.3), rgba(10,8,5,0.88)), url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80') center/cover no-repeat",
+            display: "flex", alignItems: "center", justifyContent: "center",
+          }}>
+            <FadeIn><div style={{ textAlign: "center", maxWidth: 560, padding: "0 24px" }}>
+              <span style={{ fontSize: "0.66rem", letterSpacing: "0.32em", color: "#c9a84c", textTransform: "uppercase", fontWeight: 700 }}>Why Choose Us</span>
+              <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 400, color: "#fff", lineHeight: 1.2, margin: "14px 0 16px" }}>
+                From Beach Ceremonies to <em style={{ fontWeight: 600, color: "#c9a84c" }}>Ballroom Receptions</em>
+              </h2>
+              <p style={{ color: "rgba(255,255,255,0.75)", fontSize: "0.95rem", lineHeight: 1.8, fontWeight: 300 }}>
+                We understand Southwest Florida events. Restaurant-quality cuisine, custom menus, full setup and service — from intimate dinners for 10 to receptions for 300+.
+              </p>
+            </div></FadeIn>
+          </section>
+
+          {/* MENUS */}
+          <section id="menus" style={{ background: "#faf7f2", padding: "100px 24px" }}>
+            <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+              <FadeIn><div style={{ textAlign: "center", marginBottom: 56 }}>
+                <span style={{ fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.32em", textTransform: "uppercase", color: "#7a1e2e" }}>Explore</span>
+                <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(2rem, 4.5vw, 3rem)", fontWeight: 500, margin: "14px 0 0", color: "#1a1610" }}>Menu Packages</h2>
+                <GoldLine />
+                <p style={{ color: "#4a3f33", maxWidth: 480, margin: "16px auto 0", lineHeight: 1.7, fontWeight: 300 }}>Choose from our curated packages or let us design a fully customized menu tailored to your vision and dietary needs.</p>
+              </div></FadeIn>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 14 }}>
+                {MENU_PACKAGES.map((m, i) => (
+                  <FadeIn key={m.name} delay={i * 0.06}>
+                    <div style={{ background: "#fff", border: "1px solid rgba(201,168,76,0.15)", padding: "32px 22px", textAlign: "center", transition: "all 0.35s", cursor: "pointer", position: "relative", overflow: "hidden" }}
+                      onMouseOver={(e) => { e.currentTarget.style.borderColor = "#7a1e2e"; e.currentTarget.style.transform = "translateY(-3px)"; e.currentTarget.style.boxShadow = "0 10px 32px rgba(122,30,46,0.1)"; e.currentTarget.querySelector(".mbar").style.width = "100%"; }}
+                      onMouseOut={(e) => { e.currentTarget.style.borderColor = "rgba(201,168,76,0.15)"; e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "none"; e.currentTarget.querySelector(".mbar").style.width = "0%"; }}>
+                      <div className="mbar" style={{ position: "absolute", bottom: 0, left: 0, height: 3, width: "0%", background: "linear-gradient(to right, #c9a84c, #7a1e2e)", transition: "width 0.4s ease" }} />
+                      <span style={{ fontSize: "0.58rem", fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: "#7a1e2e" }}>{m.tag}</span>
+                      <h4 style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.15rem", fontWeight: 600, margin: "8px 0 6px", color: "#1a1610" }}>{m.name}</h4>
+                      <p style={{ fontSize: "0.76rem", color: "#6b5e50", margin: 0, fontWeight: 300 }}>{m.desc}</p>
+                    </div>
+                  </FadeIn>
+                ))}
+              </div>
+              <FadeIn delay={0.3}><p style={{ textAlign: "center", color: "#6b5e50", fontSize: "0.85rem", marginTop: 36 }}>
+                Also available: Corporate Lunches · Kids Meals ($15) · Vendor Meals ($15) · Custom Menus
+              </p></FadeIn>
+            </div>
+          </section>
+
+          {/* AREAS */}
+          <section id="areas" style={{ background: "#1a1610", padding: "80px 24px" }}>
+            <div style={{ maxWidth: 1000, margin: "0 auto" }}>
+              <FadeIn><div style={{ textAlign: "center", marginBottom: 48 }}>
+                <span style={{ fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.32em", textTransform: "uppercase", color: "#c9a84c" }}>Serving All of</span>
+                <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(2rem, 4.5vw, 3rem)", fontWeight: 500, margin: "14px 0 0", color: "#fff" }}>Southwest Florida</h2>
+                <GoldLine />
+              </div></FadeIn>
+              <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: 12 }}>
+                {AREAS.map((a, i) => (
+                  <FadeIn key={a} delay={i * 0.05}>
+                    <span style={{ display: "inline-block", padding: "14px 30px", border: "1px solid rgba(201,168,76,0.25)", fontSize: "0.88rem", color: "rgba(255,255,255,0.75)", fontWeight: 400, letterSpacing: "0.05em", transition: "all 0.3s", cursor: "default" }}
+                      onMouseOver={(e) => { e.target.style.background = "#7a1e2e"; e.target.style.color = "#fff"; e.target.style.borderColor = "#7a1e2e"; }}
+                      onMouseOut={(e) => { e.target.style.background = "transparent"; e.target.style.color = "rgba(255,255,255,0.75)"; e.target.style.borderColor = "rgba(201,168,76,0.25)"; }}
+                    >{a}</span>
+                  </FadeIn>
+                ))}
+              </div>
+              <FadeIn delay={0.3}><p style={{ textAlign: "center", color: "rgba(255,255,255,0.45)", fontSize: "0.82rem", marginTop: 28, maxWidth: 500, margin: "28px auto 0" }}>
+                Beach ceremonies on Marco Island · Ballroom receptions in Naples · Waterfront events in Fort Myers · and everywhere in between
+              </p></FadeIn>
+            </div>
+          </section>
+
+          {/* CTA */}
+          <section style={{ background: "linear-gradient(135deg, #7a1e2e, #9a2a3c, #7a1e2e)", padding: "72px 24px", textAlign: "center", position: "relative" }}>
+            <div style={{ position: "absolute", inset: 0, opacity: 0.03, background: "repeating-linear-gradient(-45deg, transparent, transparent 30px, rgba(255,255,255,1) 30px, rgba(255,255,255,1) 31px)" }} />
+            <FadeIn><div style={{ position: "relative", zIndex: 1 }}>
+              <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 3.5vw, 2.6rem)", fontWeight: 500, color: "#fff", margin: "0 0 14px" }}>Ready to Plan Your Event?</h2>
+              <p style={{ color: "rgba(255,255,255,0.8)", maxWidth: 460, margin: "0 auto 32px", lineHeight: 1.7, fontWeight: 300 }}>Let us bring your vision to life. Food tastings available — $95/person, credited to your event.</p>
+              <button onClick={() => scrollTo("contact")} style={{ padding: "16px 52px", background: "#c9a84c", color: "#1a1610", border: "none", cursor: "pointer", fontSize: "0.76rem", fontWeight: 900, letterSpacing: "0.16em", textTransform: "uppercase", transition: "all 0.3s", boxShadow: "0 4px 24px rgba(0,0,0,0.25)" }}
+                onMouseOver={(e) => e.target.style.background = "#d4b75e"} onMouseOut={(e) => e.target.style.background = "#c9a84c"}
+              >Get Your Free Quote</button>
+            </div></FadeIn>
+          </section>
+
+          {/* FAQ */}
+          <section id="faq" style={{ background: "#faf7f2", padding: "100px 24px" }}>
+            <div style={{ maxWidth: 720, margin: "0 auto" }}>
+              <FadeIn><div style={{ textAlign: "center", marginBottom: 48 }}>
+                <span style={{ fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.32em", textTransform: "uppercase", color: "#7a1e2e" }}>Common Questions</span>
+                <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(2rem, 4.5vw, 3rem)", fontWeight: 500, margin: "14px 0 0", color: "#1a1610" }}>Frequently Asked</h2>
+                <GoldLine />
+              </div></FadeIn>
+              <FadeIn delay={0.1}><div>
+                {FAQS.map((f, i) => <FAQItem key={i} q={f.q} a={f.a} open={openFaq === i} onClick={() => setOpenFaq(openFaq === i ? null : i)} />)}
+              </div></FadeIn>
+            </div>
+          </section>
+
+          {/* FOOTER */}
+          <section id="contact" style={{ background: "#1a1610", borderTop: "3px solid #7a1e2e", padding: "80px 24px 36px" }}>
+            <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: 44, marginBottom: 56 }}>
+                <div>
+                  <img src={LOGO_SRC} alt="Savour" style={{ height: 72, marginBottom: 20, borderRadius: 4 }} />
+                  <p style={{ color: "rgba(255,255,255,0.5)", fontSize: "0.85rem", lineHeight: 1.8, maxWidth: 300 }}>
+                    Southwest Florida's premier full-service catering company. Award-winning wedding, corporate, and private event catering.
+                  </p>
+                  <a href="https://savourcompanies.com" target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", marginTop: 12, color: "#c9a84c", fontSize: "0.78rem", textDecoration: "none", fontWeight: 700, letterSpacing: "0.08em" }}>Savour Companies →</a>
+                </div>
+                <div>
+                  <h4 style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.05rem", fontWeight: 600, marginBottom: 22, color: "#c9a84c" }}>Get in Touch</h4>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 14, color: "rgba(255,255,255,0.65)", fontSize: "0.85rem" }}>
+                    <div style={{ display: "flex", gap: 10 }}><span style={{ color: "#7a1e2e", fontWeight: 700 }}>✦</span><span>(239) 351-1025</span></div>
+                    <div style={{ display: "flex", gap: 10 }}><span style={{ color: "#7a1e2e", fontWeight: 700 }}>✦</span><span>16520 S Tamiami Trail, Suite 140<br />Fort Myers, FL 33908</span></div>
+                    <a href="https://www.savourfirstchoicecatering.com/get-a-quote" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", gap: 6, color: "#fff", textDecoration: "none", fontWeight: 700, fontSize: "0.82rem", letterSpacing: "0.06em", marginTop: 6, background: "#7a1e2e", padding: "10px 18px", transition: "all 0.3s" }}
+                      onMouseOver={(e) => e.target.style.background = "#9a2a3c"} onMouseOut={(e) => e.target.style.background = "#7a1e2e"}
+                    >REQUEST A QUOTE ONLINE →</a>
+                  </div>
+                </div>
+                <div>
+                  <h4 style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.05rem", fontWeight: 600, marginBottom: 22, color: "#c9a84c" }}>Quick Links</h4>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 11 }}>
+                    {[["Wedding Catering","wedding-catering"],["Corporate Catering","corporate-catering-southwest-florida"],["Private Events","private-social-events"],["Menu Packages","classy-package"],["Gallery","gallery"],["Podcast","podcast"],["About Us","about"],["FAQ","faqs"],["Venues & Partners","vendors-community-outreach"]].map(([l,s]) => (
+                      <a key={l} href={"https://www.savourfirstchoicecatering.com/" + s} target="_blank" rel="noopener noreferrer" style={{ color: "rgba(255,255,255,0.5)", fontSize: "0.82rem", textDecoration: "none", transition: "color 0.2s" }}
+                        onMouseOver={(e) => e.target.style.color = "#c9a84c"} onMouseOut={(e) => e.target.style.color = "rgba(255,255,255,0.5)"}
+                      >{l}</a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <div style={{ borderTop: "1px solid rgba(201,168,76,0.1)", padding: "24px 0", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
+                <span style={{ color: "rgba(255,255,255,0.25)", fontSize: "0.73rem" }}>© {new Date().getFullYear()} Savour First Choice Catering. All rights reserved.</span>
+                <span style={{ color: "rgba(255,255,255,0.25)", fontSize: "0.73rem" }}>Fort Myers · Cape Coral · Naples · Bonita Springs · Estero · Marco Island</span>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
